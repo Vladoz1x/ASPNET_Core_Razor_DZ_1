@@ -1,0 +1,70 @@
+﻿@page
+@model ASPNET_Core_Razor_DZ_1.Pages.EditModel
+
+@{
+    ViewData["Title"] = "Редагувати фільм";
+}
+
+<div class="container">
+    <div class="details-container" style="flex-direction: column; align-items: center; max-width: 600px; margin: 0 auto;">
+
+        <h3 style="margin-bottom: 10px;">Редагувати фільм</h3>
+        <h4 style="margin-bottom: 30px;">Змініть інформацію нижче</h4>
+
+        <form method="post" enctype="multipart/form-data" style="width: 100%;">
+            <div asp-validation-summary="ModelOnly" class="text-danger" style="text-align: center; margin-bottom: 15px;"></div>
+            <input type="hidden" asp-for="Movie.Id" />
+
+            <div class="form-group" style="flex-direction: column; align-items: center; gap: 10px;">
+                <label asp-for="Movie.Title" class="detail-label">Назва</label>
+                <input asp-for="Movie.Title" class="form-control" />
+                <span asp-validation-for="Movie.Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction: column; align-items: center; gap: 10px;">
+                <label asp-for="Movie.Genre" class="detail-label">Жанр</label>
+                <input asp-for="Movie.Genre" class="form-control" />
+                <span asp-validation-for="Movie.Genre" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction: column; align-items: center; gap: 10px;">
+                <label asp-for="Movie.ReleaseYear" class="detail-label">Рік випуску</label>
+                <input asp-for="Movie.ReleaseYear" class="form-control" />
+                <span asp-validation-for="Movie.ReleaseYear" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction: column; align-items: center; gap: 10px;">
+                <label asp-for="Movie.Director" class="detail-label">Режисер</label>
+                <input asp-for="Movie.Director" class="form-control" />
+                <span asp-validation-for="Movie.Director" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction: column; align-items: center; gap: 10px;">
+                <label asp-for="Movie.Desc" class="detail-label">Опис</label>
+                <input asp-for="Movie.Desc" class="form-control" />
+                <span asp-validation-for="Movie.Desc" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="flex-direction: column; align-items: center; gap: 15px;">
+                <label asp-for="Movie.Poster" class="detail-label">Постер</label>
+
+                <img src="@Model.Movie.Poster" alt="@Model.Movie.Title" style="width: 150px; border-radius: 12px; box-shadow: var(--shadow-md); object-fit: cover;" />
+
+                <input type="hidden" asp-for="Movie.Poster" />
+                <input type="file" name="file" class="form-control" style="padding: 10px;" />
+                <span asp-validation-for="Movie.Poster" class="text-danger"></span>
+            </div>
+
+            <div class="btns" style="margin-top: 30px;">
+                <input type="submit" value="Зберегти" class="btn" />
+                <a asp-page="./Index" class="btn" style="background-color: var(--nav-bg);">Назад до списку</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

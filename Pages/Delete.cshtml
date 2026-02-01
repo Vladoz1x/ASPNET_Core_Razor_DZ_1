@@ -1,0 +1,59 @@
+﻿@page
+@model ASPNET_Core_Razor_DZ_1.Pages.DeleteModel
+
+<h3 class="text-danger" style="text-align: center; color: var(--accent-color);">Ви впевнені, що хочете видалити цей фільм?</h3>
+<h4 style="text-align: center; margin-bottom: 30px;">Цю дію неможливо скасувати.</h4>
+
+<div class="details-container">
+
+    <img src="@Html.DisplayFor(model => model.Movie.Poster)"
+         alt="@Model?.Movie.Title"
+         class="poster"
+         style="max-width: 300px; height: auto; align-self: flex-start;" />
+
+    <dl>
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Title)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.Title)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Genre)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.Genre)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.ReleaseYear)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.ReleaseYear)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Director)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.Director)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Desc)
+        </dt>
+        <dd class="desc" style="height: auto; min-height: 100px;">
+            @Html.DisplayFor(model => model.Movie.Desc)
+        </dd>
+
+        <div class="btns" style="margin-top: 30px; display: flex; align-items: center;">
+            <form method="post" style="width: 100%;">
+                <input type="hidden" asp-for="Movie.Id" />
+                <input type="submit" value="Видалити" class="btn btn-danger" style="width: 100%;" />
+            </form>
+
+            <a asp-page="./Index" class="btn" style="background-color: var(--nav-bg); width: 100%;">Назад до списку</a>
+        </div>
+    </dl>
+</div>

@@ -1,0 +1,52 @@
+﻿@page
+@model ASPNET_Core_Razor_DZ_1.Pages.IndexModel
+
+<div class="container">
+
+    <h3 class="title">Мій список фільмів</h3>
+
+    <div style="text-align: center; margin-bottom: 40px;">
+        <a asp-page=".\Create" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">Додати новий фільм</a>
+    </div>
+
+    <div class="movies-list">
+        @foreach (var m in Model.Movie)
+        {
+            <div class="row">
+
+                <img src="@Html.DisplayFor(_ => m.Poster)" alt="@m.Title" class="poster" />
+
+                <div class="movie-details-grid">
+
+                    <h4 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 15px; color: var(--nav-bg);">
+                        @Html.DisplayFor(_ => m.Title)
+                    </h4>
+
+                    <div class="detail-item">
+                        <span class="detail-label">@Html.DisplayNameFor(_ => m.Director)</span>
+                        <span>@Html.DisplayFor(_ => m.Director)</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Рік випуску</span>
+                        <span>@Html.DisplayFor(_ => m.ReleaseYear)</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">@Html.DisplayNameFor(_ => m.Genre)</span>
+                        <span>@Html.DisplayFor(_ => m.Genre)</span>
+                    </div>
+
+                    <p class="desc">@Html.DisplayFor(_ => m.Desc)</p>
+
+                    <div class="btns" style="display: flex; flex-wrap: wrap; justify-content: center;">
+                        <a asp-page="./Details" asp-route-id="@m.Id" class="btn" style="flex: 1 0 100%;">Деталі</a>
+                        <a asp-page="./Edit" asp-route-id="@m.Id" class="btn" style="flex: 1; background-color: var(--nav-bg);">Ред.</a>
+                        <a asp-page="./Delete" asp-route-id="@m.Id" class="btn btn-danger" style="flex: 1;">Вид.</a>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>

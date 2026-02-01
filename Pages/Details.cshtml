@@ -1,0 +1,57 @@
+﻿@page
+@model ASPNET_Core_Razor_DZ_1.Pages.DetailsModel
+
+<h3>Деталі</h3>
+<h4>Детальна інформація про фільм</h4>
+<hr />
+
+<div class="details-container">
+
+    <img src="@Html.DisplayFor(model => model.Movie.Poster)"
+         alt="@Model?.Movie.Title"
+         class="poster"
+         style="max-width: 300px; height: auto; justify-self: center;" />
+
+    <dl>
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Title)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.Title)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Genre)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.Genre)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.ReleaseYear)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.ReleaseYear)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Director)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Movie.Director)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Movie.Desc)
+        </dt>
+        <dd class="desc" style="height: auto; min-height: 100px;">
+            @Html.DisplayFor(model => model.Movie.Desc)
+        </dd>
+
+        <div class="btns" style="margin-top: 30px;">
+            <a asp-page="./Edit" asp-route-id="@Model?.Movie.Id" class="btn">Редагувати</a>
+            <a asp-page="./Delete" asp-route-id="@Model?.Movie.Id" class="btn btn-danger">Видалити</a>
+            <a asp-page="./Index" class="btn" style="background-color: var(--nav-bg);">Назад до списку</a>
+        </div>
+    </dl>
+</div>
